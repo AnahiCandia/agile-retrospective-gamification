@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112820">
+<title>Carrera del Sprint · Navidad 2026</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="christmas.css">
+<script src="questions.js" defer></script>
+<script src="race.js" defer></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="#bienvenida"><span class="brand-icon" aria-hidden="true">✦</span> Retro navideña</a>
+<div class="top-actions"><a id="home-link" href="#bienvenida" hidden>Bienvenida</a><button type="button" class="outline" id="fullscreen" aria-label="Pantalla completa">⛶ <span>Pantalla completa</span></button></div>
+</header>
+<div class="festive-lights" id="festive-lights" aria-hidden="true"></div>
+<section class="welcome" id="welcome-page" aria-labelledby="welcome-heading">
+  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+  <div class="welcome-inner">
+    <div class="welcome-copy">
+      <p class="welcome-date"><time datetime="2026-12-16">16 de diciembre de 2026</time></p>
+      <h1 id="welcome-heading" tabindex="-1">Happy Christmas <span>&amp; Happy Sprint Retrospective!</span></h1>
+      <p>Desenvolvamos lo que aprendimos y celebremos lo que construimos en equipo.</p>
+      <a class="primary open-race" href="#heroes">Elegir robots</a>
+    </div>
+    <div class="welcome-art"><img src="img/arbol.webp" alt="Árbol de Navidad iluminado con regalos"></div>
+  </div>
+</section>
+<main id="heroes-page" hidden>
+<section class="intro">
+  <div>
+    <p class="race-edition">Edición navideña</p>
+    <h1 id="heroes-heading" tabindex="-1">Cada equipo elige <em>un robot</em></h1>
+    <p>Formen tres parejas y anoten sus nombres o alias en la tarjeta elegida. Toquen un robot para probar su poder.</p>
+  </div>
+</section>
+<form id="heroes-form">
+  <div class="hero-grid" id="hero-cards"></div>
+  <div class="hero-footer">
+    <p id="team-progress" role="status">0 de 3 parejas listas</p>
+    <button class="primary" type="submit">Entrar a la carrera</button>
+  </div>
+</form>
+</main>
+<main id="race-page" hidden>
+<section class="intro"><div><p class="race-edition">Edición navideña</p><h1 id="race-heading" tabindex="-1">Carrera <em>del Sprint</em></h1><p>Tres parejas, tres robots. Tocá un robot para ver su poder.</p></div><div class="goal"><span>PARA GANAR</span><strong id="goal-label">5 aciertos</strong><small>Máximo 5 rondas</small></div></section>
+<section class="victory" id="victory" aria-labelledby="victory-title" hidden>
+  <div class="victory-copy">
+    <h2 id="victory-title" tabindex="-1">¡Tenemos equipo ganador!</h2>
+    <p id="victory-team"></p>
+  </div>
+  <div id="victory-heroes" class="victory-heroes" aria-hidden="true"></div>
+</section>
+<div class="game">
+<section class="board" aria-label="Pista de carrera">
+<div class="board-head"><h2>La pista navideña</h2><div class="state"><span></span><b id="race-state">En carrera</b></div></div>
+<div class="markers"><span>SALIDA</span><div id="ticks"></div><span>META</span></div>
+<div id="lanes"></div>
+</section>
+<aside class="controls" aria-label="Controles de la carrera">
+<div class="round">RONDA <span id="round">1</span></div>
+<h2 id="turn-heading">Turno de</h2>
+<div class="current" id="current-turn"><img id="current-image" alt=""><div><strong id="current-hero"></strong><small id="current-team"></small></div></div>
+<p id="feedback" role="status" aria-live="polite">Elegí una opción en la trivia para jugar.</p>
+<div class="utilities"><button id="undo" class="link" disabled>Deshacer</button><a class="link" href="#heroes">Equipos</a><button id="reset" class="link">Reiniciar</button></div>
+</aside>
+</div>
+<section class="quiz" aria-labelledby="quiz-heading">
+<div class="quiz-head"><h2 id="quiz-heading">Trivia</h2><div class="quiz-navigation"><span id="question-number"></span><div class="quiz-clock"><span id="clock-label">Tiempo</span> <span id="question-clock" role="timer" aria-labelledby="clock-label">00:00</span></div><button id="next-question" class="primary" type="button" disabled>Siguiente pregunta</button></div></div>
+<p class="question-category" id="question-category"></p>
+<h3 id="question-prompt" tabindex="-1"></h3>
+<div id="choices" class="choices" role="group" aria-labelledby="question-prompt"></div>
+<div class="quiz-result">
+<div class="quiz-explanation" role="status"><p id="quiz-outcome" hidden></p><p id="quiz-answer"></p><p id="quiz-reason" hidden></p></div>
+<a id="quiz-source" target="_blank" rel="noopener noreferrer" hidden>Ver fuente</a>
+</div>
+</section>
+</main>
+<dialog id="restart"><form method="dialog"><h2>¿Reiniciar la carrera?</h2><p>Se borrarán los aciertos de la partida actual.</p><div class="dialog-actions"><button value="cancel" class="outline">Cancelar</button><button value="restart" class="primary">Reiniciar</button></div></form></dialog>
+<div id="confetti" aria-hidden="true"></div>
+</body>
+</html>
